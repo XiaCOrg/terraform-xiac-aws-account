@@ -23,6 +23,6 @@ provider "xiac" {}
 
 module "xiac_aws_account" {
   #checkov:skip=CKV_TF_1:Registry consumers pin a semantic version constraint.
-  source  = "XiaCOrg/xiac-aws-account/aws"
+  source  = "XiaCOrg/aws-account/xiac"
   version = "~> 1.0"
 }

@@ -6,7 +6,7 @@ with XIaC. The default module call has no required variables.
 Planned Terraform Registry address:
 
 ```hcl
-source = "XiaCOrg/xiac-aws-account/aws"
+source = "XiaCOrg/aws-account/xiac"
 ```
 
 The first Registry tag is intentionally held until the XIaC provider and this
@@ -33,7 +33,7 @@ provider "aws" {}
 provider "xiac" {}
 
 module "xiac_aws_account" {
-  source  = "XiaCOrg/xiac-aws-account/aws"
+  source  = "XiaCOrg/aws-account/xiac"
   version = "~> 1.0"
 }
 ```
@@ -52,7 +52,7 @@ The XIaC principal defaults to `arn:aws:iam::999999999999:root`.
 
 ```hcl
 module "xiac_aws_account" {
-  source  = "XiaCOrg/xiac-aws-account/aws"
+  source  = "XiaCOrg/aws-account/xiac"
   version = "~> 1.0"
 
   xiac_platform_principal_arn = "arn:aws:iam::888888888888:role/xiac-platform"
