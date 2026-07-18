@@ -7,7 +7,7 @@ terraform {
       version = ">= 6.0"
     }
     xiac = {
-      source  = "DevWingOfficial/xiac"
+      source  = "XiaCOrg/xiac"
       version = ">= 1.0"
     }
   }

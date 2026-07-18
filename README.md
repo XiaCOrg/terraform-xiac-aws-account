@@ -24,7 +24,7 @@ terraform {
       source = "hashicorp/aws"
     }
     xiac = {
-      source = "DevWingOfficial/xiac"
+      source = "XiaCOrg/xiac"
     }
   }
 }
