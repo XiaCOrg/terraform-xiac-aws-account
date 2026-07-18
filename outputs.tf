@@ -1,10 +1,5 @@
-output "provider_id" {
-  description = "Tenant-scoped XIaC provider ID created or adopted by this module."
-  value       = var.provider_id != null ? var.provider_id : xiac_aws_account.this.id
-}
-
 output "role_arn" {
-  description = "ARN of the least-privilege AWS IAM role XIaC assumes."
+  description = "ARN of the read-only AWS IAM role XIaC assumes."
   value       = aws_iam_role.xiac.arn
 }
 
@@ -14,7 +9,7 @@ output "external_id" {
 }
 
 output "account_id" {
-  description = "AWS account ID discovered by XIaC after connection."
+  description = "AWS account ID derived from the configured AWS provider and registered with XIaC."
   value       = xiac_aws_account.this.account_id
 }
 
