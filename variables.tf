@@ -1,6 +1,7 @@
 variable "xiac_platform_principal_arn" {
   type        = string
   description = "AWS principal ARN published by XIaC and trusted to assume the discovery role."
+  default     = "arn:aws:iam::999999999999:root"
 
   validation {
     condition     = can(regex("^arn:(aws|aws-us-gov|aws-cn):iam::[0-9]{12}:(root|role/.+)$", var.xiac_platform_principal_arn))
@@ -8,23 +9,11 @@ variable "xiac_platform_principal_arn" {
   }
 }
 
-variable "provider_id" {
-  type        = string
-  default     = null
-  nullable    = true
-  description = "Existing tenant-scoped XIaC provider ID created by app onboarding. Set with external_id to adopt it."
-
-  validation {
-    condition     = var.provider_id == null || can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.provider_id))
-    error_message = "provider_id must be null or a UUID."
-  }
-}
-
 variable "external_id" {
   type        = string
   default     = null
   nullable    = true
-  description = "Client-owned External ID. Set with provider_id for adoption; omit both for standalone creation."
+  description = "Client-owned External ID. Omit to generate a UUID inside the module."
 
   validation {
     condition     = var.external_id == null || can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.external_id))
@@ -62,6 +51,22 @@ variable "role_name" {
   validation {
     condition     = length(var.role_name) >= 1 && length(var.role_name) <= 64 && can(regex("^[A-Za-z0-9+=,.@_-]+$", var.role_name))
     error_message = "role_name must be 1-64 characters using AWS IAM role-name characters."
+  }
+}
+
+variable "read_only_policy_arns" {
+  type        = set(string)
+  default     = null
+  nullable    = true
+  description = "Managed policy ARNs attached to the XIaC role. Null uses partition-aware AWS ReadOnlyAccess."
+
+  validation {
+    condition = var.read_only_policy_arns == null || (
+      length(var.read_only_policy_arns) > 0 && alltrue([
+        for arn in var.read_only_policy_arns : can(regex("^arn:(aws|aws-us-gov|aws-cn):iam::(aws|[0-9]{12}):policy/.+$", arn))
+      ])
+    )
+    error_message = "read_only_policy_arns must be null or a non-empty set of IAM managed policy ARNs."
   }
 }
 
